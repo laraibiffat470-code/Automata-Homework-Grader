@@ -2,7 +2,7 @@ import { z } from "zod";
 import { generate, parseGrammar, shortlex, type Grammar } from "./cfg";
 import { missingTransitions } from "./dfa";
 import { stateHint } from "./hints";
-import { agreementByLength, findCounterexample, type Counterexample } from "./equivalence";
+import { agreementByLength, findCounterexample, languageOverlap, type Counterexample } from "./equivalence";
 import { minimize } from "./minimize";
 import { determinize } from "./nfa";
 import { parseRegex, regexToNfa } from "./regex";
@@ -87,8 +87,9 @@ const sameSet = (x: readonly string[], y: readonly string[]) =>
 
 type Settings = z.output<typeof gradeSettingsSchema>;
 
-function scored(counterexample: Counterexample | null, agreement: number[], violations: string[], settings: Settings) {
-  const partial = Math.min(settings.partialCreditCap, agreement.reduce((x, y) => x + y, 0) / agreement.length);
+/** `overlap` is the Jaccard similarity of the two languages: words both accept / words either accepts. */
+function scored(counterexample: Counterexample | null, agreement: number[], overlap: number, violations: string[], settings: Settings) {
+  const partial = settings.partialCreditCap * overlap;
   const equivalent = counterexample === null;
   const correct = equivalent && violations.length === 0;
   return {
@@ -121,7 +122,9 @@ function gradeGrammars(refGrammar: Grammar, sub: CfgJson, settings: Settings): G
   const k = sub.alphabet.length;
   const agreement = Array.from({ length: n + 1 }, (_, len) => 1 - diff.filter((w) => w.length === len).length / k ** len);
   const counterexample = diff.length ? { word: diff[0], shouldAccept: R.value.has(diff[0]) } : null;
-  return { ...scored(counterexample, agreement, [], settings), boundedTo: n };
+  const both = [...R.value].filter((w) => S.value.has(w)).length;
+  const either = both + diff.length;
+  return { ...scored(counterexample, agreement, either ? both / either : 1, [], settings), boundedTo: n };
 }
 
 export function grade(reference: unknown, submission: unknown, rawSettings: GradeSettings = {}): GradeResult {
@@ -154,7 +157,8 @@ export function grade(reference: unknown, submission: unknown, rawSettings: Grad
   const s = minimize(subDfa.value);
   const agreement = agreementByLength(r, s, settings.partialCreditLength);
   const cex = findCounterexample(r, s);
-  const result = scored(cex, agreement, ruleViolations(sub.value, settings), settings);
+  const overlap = languageOverlap(r, s, settings.partialCreditLength);
+  const result = scored(cex, agreement, overlap, ruleViolations(sub.value, settings), settings);
   // Hints name the student's own states, so they use the DFA as drawn (not minimized).
   return cex && sub.value.type === "dfa" ? { ...result, hint: stateHint(r, toDfa(sub.value), cex) } : result;
 }

@@ -54,8 +54,9 @@ DFA → regex (state elimination), completeness check, product-construction equi
 2. A breadth-first search over the **product automaton** (both DFAs run side by side) finds the first pair of states
    where one accepts and the other rejects. Because BFS visits shorter strings first and tries symbols in alphabet
    order, that string is the **shortest counterexample**, and among equally short ones the alphabetically first.
-3. **Partial credit:** for every length 0…12, the share of strings on which the two answers agree, averaged over the
-   lengths (so short strings count as much as long ones), capped at `partialCreditCap` (default 80%).
+3. **Partial credit:** of all strings up to length 12 that either the reference or the answer accepts, the share that
+   both accept (Jaccard similarity), times `partialCreditCap` (default 80%). Strings both reject do not count, so an
+   answer that accepts nothing right scores 0.
 4. **Hints (DFA answers):** "State q1 should be accepting" is only said when that is provably the fix: every string
    reaching q1 should be accepted. Otherwise the hint says where the counterexample ends.
 5. **Grammars:** grammar equivalence cannot be decided in general, so the grader compares all strings of length ≤ n
@@ -267,7 +268,7 @@ See [eval/README.md](eval/README.md).
 | # | Requirement | Status |
 |---|---|---|
 | 1 | 20 exercises × ≥5 wrong answers, all caught, counterexamples proven shortest | Done — 105/105, see `eval/report.md` |
-| 2 | 30 real anonymised submissions vs instructor marks | Done on public AutomataTutor data marked by Claude (AI) at the instructor's request — correctness 30/30, partial credit saturates at 80%; see `eval/real/automatatutor-aaa/REPORT.md` |
+| 2 | 30 real anonymised submissions vs instructor marks | Done on public AutomataTutor data marked by Claude (AI) at the instructor's request — correctness 30/30; partial credit changed afterwards (mean gap 25.8 → 10.8 marks, post hoc); see `eval/real/automatatutor-aaa/REPORT.md` |
 | 3 | Usability test with ≥10 students | Done: 10 students from another section, 22/30 answers correct |
 
 ## Security notes

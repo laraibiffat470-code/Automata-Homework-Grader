@@ -86,3 +86,31 @@ export function agreementByLength(reference: Dfa, submission: Dfa, maxLength: nu
   }
   return ratios;
 }
+
+/**
+ * Jaccard similarity of the two languages on words of length 0..maxLength: words both accept divided by
+ * words either accepts (1 when neither accepts any). Words both reject do not count, so an answer that
+ * rejects almost everything earns little on a sparse language.
+ */
+export function languageOverlap(reference: Dfa, submission: Dfa, maxLength: number): number {
+  const P = product(reference, submission);
+  const k = P.ref.alphabet.length;
+  let counts = new Map([[P.ref.start * P.width + P.sub.start, 1]]);
+  let both = 0;
+  let either = 0;
+  for (let len = 0; len <= maxLength; len++) {
+    const next = new Map<number, number>();
+    for (const [pair, c] of counts) {
+      const inRef = P.ref.accept[Math.floor(pair / P.width)];
+      const inSub = P.sub.accept[pair % P.width];
+      if (inRef && inSub) both += c;
+      if (inRef || inSub) either += c;
+      for (let a = 0; a < k; a++) {
+        const to = pairNext(P, pair, a);
+        next.set(to, (next.get(to) ?? 0) + c);
+      }
+    }
+    counts = next;
+  }
+  return either ? both / either : 1;
+}

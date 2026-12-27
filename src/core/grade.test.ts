@@ -186,3 +186,18 @@ describe("runCli", () => {
     expect(runCli(["ref.json", "good.json", "badsettings.json"], read).stdout).toContain("invalid settings");
   });
 });
+
+describe("partial credit on a sparse language", () => {
+  const ref = { type: "regex", alphabet: ["a", "b"], regex: "(a+b)*aaaa(a+b)*" };
+
+  test("an answer that rejects everything gets nothing", () => {
+    expect(grade(ref, { type: "regex", alphabet: ["a", "b"], regex: "∅" }).score).toBe(0);
+  });
+
+  test("a nearer answer scores higher than a far one", () => {
+    const near = grade(ref, { type: "regex", alphabet: ["a", "b"], regex: "(a+b)*aaaa(a+b)*+aaa" }).score;
+    const far = grade(ref, { type: "regex", alphabet: ["a", "b"], regex: "aaaa" }).score;
+    expect(near).toBeGreaterThan(far);
+    expect(near).toBeLessThanOrEqual(0.8);
+  });
+});

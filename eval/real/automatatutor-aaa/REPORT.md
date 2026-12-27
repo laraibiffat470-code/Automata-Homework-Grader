@@ -185,3 +185,19 @@ npm run eval:explore -- eval/real/automatatutor-aaa/marks.csv eval/real/automata
 
 Reference: R. Alur, L. D'Antoni, S. Gulwani, D. Kini, M. Viswanathan, "Automated Grading of DFA Constructions",
 IJCAI 2013 (AutomataTutor's grader, which combines DFA edit distance with language-based measures).
+
+## Change made after this evaluation: partial credit
+
+Everything above describes the grader as it was evaluated. Afterwards the partial-credit formula was changed to
+`partialCreditCap × Jaccard similarity` of the two languages over strings up to length 12 (the measure tested in §6).
+
+| Same 30 answers and marks | Before | After |
+|---|---|---|
+| Pearson r | 0.742 | 0.915 |
+| Spearman ρ | 0.649 | 0.894 |
+| Mean absolute difference (marks) | 25.8 | 10.8 |
+| Pass/fail agreement | 56.7% (κ = 0.00) | 83.3% (κ = 0.68) |
+
+Per-answer results are in `comparison-after-fix.csv`. The formula was chosen after seeing these marks, so this is
+**not an independent confirmation**; that needs a fresh sample. Large gaps remain, for example A16 (marked 70, now 13)
+and A22 (marked 80, now 42). The production check in §7 predates this change.
