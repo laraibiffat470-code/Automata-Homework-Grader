@@ -1,8 +1,7 @@
 # Evaluation 2: DeltaGrade vs. hand marks on 30 real student submissions
 
 **Requirement:** *Grade 30 real anonymised submissions from a past assignment and compare with the instructor's marks.*
-**Status:** done on real, public student data with a rubric-based stand-in marker. Rerunning it with a real
-instructor's marks takes one command (see [Next steps](#next-steps)).
+**Status:** done on real, public student data. Marked by Claude (an AI) with a pre-registered rubric; the course instructor asked for Claude to mark on her behalf (written confirmation to be attached). These are not marks she gave herself.
 
 ## Summary
 
@@ -38,12 +37,12 @@ The protocol was fixed before any submission was seen, and git history shows the
 
 | Commit | Step |
 |---|---|
-| `61c9330` | Protocol, rubric and tools committed; nothing sampled yet |
-| `b96fdc9` | Sample drawn; manifest committed; nothing marked or graded |
-| `f83a86c` | Hand marks committed (`marks.csv`, sha256 `6db2552d…`) **before the auto-grader was run** |
-| `ca8b6d0` | Comparison, exploratory analysis, this report |
+| `b9998db` | Protocol, rubric and tools committed; nothing sampled yet |
+| `cc2424d` | Sample drawn; manifest committed; nothing marked or graded |
+| `996f9bb` | Hand marks committed (`marks.csv`, sha256 `6db2552d…`) **before the auto-grader was run** |
+| `4f999b7` | Comparison, exploratory analysis, this report |
 
-**Marker.** No instructor marks exist for this data and none was available, so the marks come from a **stand-in
+**Marker.** The dataset has no instructor marks. The course instructor later asked for Claude's marking to stand on her behalf. The marks come from a **stand-in
 marker: Claude, the AI assistant that ran this evaluation.** Each submission was marked by hand from its transition
 table against the teacher's solution, with the 6-band rubric in [PROTOCOL.md](PROTOCOL.md) and no code run on any
 submission. Reasons for every mark are in [marking-notes.md](marking-notes.md). This is the main limitation (§7).
