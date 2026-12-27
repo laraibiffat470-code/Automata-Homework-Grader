@@ -1,5 +1,6 @@
 "use client";
 
+import type { SupabaseClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -22,12 +23,48 @@ export default function CoursePage() {
   );
 }
 
+function JoinCourse() {
+  const [code, setCode] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function join(event: { preventDefault: () => void }) {
+    event.preventDefault();
+    setBusy(true);
+    setMessage("");
+    const { data, error } = await (supabase as unknown as SupabaseClient).rpc("join_by_code", {
+      p_code: code,
+    });
+    if (error) {
+      setMessage(error.message);
+      setBusy(false);
+      return;
+    }
+    window.location.href = `/course/?id=${data}`;
+  }
+
+  return (
+    <>
+      <h1>Join a course</h1>
+      <p className="muted">Enter the course code your teacher gave you.</p>
+      <form onSubmit={join}>
+        <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Course code" required />
+        <button type="submit" disabled={busy}>
+          {busy ? "Joining…" : "Join course"}
+        </button>
+      </form>
+      {message && <p className="error">{message}</p>}
+    </>
+  );
+}
+
 function Course({ profile }: { profile: Profile }) {
   const id = useSearchParams().get("id") ?? "";
   const [course, setCourse] = useState<Row<"courses"> | null>(null);
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [best, setBest] = useState<Record<string, number>>({});
   const [error, setError] = useState("");
+  const [notJoined, setNotJoined] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -39,7 +76,7 @@ function Course({ profile }: { profile: Profile }) {
       if (!active) return;
       const failure = c.error ?? ex.error ?? subs.error;
       if (failure) return setError(failure.message);
-      if (!c.data) return setError("Course not found, or you have not joined it.");
+      if (!c.data) return setNotJoined(true);
       setCourse(c.data);
       setExercises(ex.data ?? []);
       const scores: Record<string, number> = {};
@@ -52,6 +89,7 @@ function Course({ profile }: { profile: Profile }) {
   }, [id, profile.id]);
 
   if (error) return <p className="error">{error}</p>;
+  if (notJoined) return <JoinCourse />;
   if (!course) return <p className="muted">Loading…</p>;
   const isTeacher = course.teacher_id === profile.id;
 
