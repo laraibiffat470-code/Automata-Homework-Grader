@@ -5,7 +5,7 @@ grammars**; the system grades them against the teacher's reference answer and ex
 **shortest string the answer gets wrong**. Teachers get a results dashboard with CSV export, batch grading, and
 flags for suspiciously identical submissions.
 
-**Live site:** https://toa-automata-grader.netlify.app
+**Live site:** https://toa-homework-grader.netlify.app
 
 ---
 
