@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 1 | 20 exercises × ≥5 deliberately wrong submissions; every one caught; counterexamples proven shortest | **Done**: see [report.md](report.md) (105/105 caught, 105/105 proven shortest, 21/21 correct alternatives accepted) | `npm run eval` (also runs inside `npm test`) |
 | 2 | 30 real anonymised submissions vs the instructor's marks | **Done on real public data** (AutomataTutor, 30 DFAs), marked by Claude (AI) with a pre-registered rubric, at the instructor's request: correctness 30/30; the original partial credit saturated (κ = 0.00) and was changed afterwards (κ = 0.68, post hoc); see [real/automatatutor-aaa/REPORT.md](real/automatatutor-aaa/REPORT.md). Not the instructor's own marks | `npm run eval:sample`, then `npm run eval:real -- <marks.csv> <reference.json> [settings.json]` |
-| 3 | Usability test with ≥10 students from another section | **Done**: 10 students, 22/30 answers correct; questionnaire and task times not collected | `npm run eval:usability -- <results.csv>` |
+| 3 | Usability test with ≥10 students from another section | Carried out with 10 students of our own class (**not another section**): 18/30 answers correct; task times and questionnaire not collected | `npm run eval:usability -- <results.csv>` |
 
 ## 1. Deliberately wrong submissions
 

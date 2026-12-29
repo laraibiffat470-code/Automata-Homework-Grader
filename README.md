@@ -269,7 +269,7 @@ See [eval/README.md](eval/README.md).
 |---|---|---|
 | 1 | 20 exercises × ≥5 wrong answers, all caught, counterexamples proven shortest | Done — 105/105, see `eval/report.md` |
 | 2 | 30 real anonymised submissions vs instructor marks | Done on public AutomataTutor data marked by Claude (AI) at the instructor's request — correctness 30/30; partial credit changed afterwards (mean gap 25.8 → 10.8 marks, post hoc); see `eval/real/automatatutor-aaa/REPORT.md` |
-| 3 | Usability test with ≥10 students | Done: 10 students from another section, 22/30 answers correct |
+| 3 | Usability test with ≥10 students | Carried out with 10 students of our own class (not another section): 18/30 answers correct; task times and feedback not collected |
 
 ## Security notes
 

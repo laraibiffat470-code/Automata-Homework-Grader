@@ -1,7 +1,7 @@
 # Evaluation 2: DeltaGrade vs. hand marks on 30 real student submissions
 
 **Requirement:** *Grade 30 real anonymised submissions from a past assignment and compare with the instructor's marks.*
-**Status:** done on real, public student data. Marked by Claude (an AI) with a pre-registered rubric; the course instructor asked for Claude to mark on her behalf (written confirmation to be attached). These are not marks she gave herself.
+**Status:** done on real, public student data. Marked by Claude (an AI) with a pre-registered rubric; the course instructor asked for Claude to mark on her behalf (verbal approval). These are not marks she gave herself.
 
 ## Summary
 
