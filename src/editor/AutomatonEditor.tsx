@@ -240,6 +240,20 @@ export function AutomatonEditor({ draft, onChange }: Props) {
         >
           Final state
         </button>
+        <button
+          type="button"
+          className="danger"
+          disabled={!selectedState}
+          onClick={() => {
+            if (!selectedState || !window.confirm(`Delete ${selectedState} and its connected transitions?`)) return;
+            const result = M.removeState(draft, selectedState);
+            apply(result);
+            setSelection(null);
+            setMode("move");
+          }}
+        >
+          Delete state
+        </button>
         <button type="button" className="danger" onClick={clearAll}>
           Clear all
         </button>
